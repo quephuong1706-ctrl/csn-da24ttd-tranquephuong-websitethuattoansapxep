@@ -589,7 +589,7 @@ function buildQuickPairComparison(currKey, otherKey) {
     return {
       diffWay: `${curr.name} (${curr.subEn}) and ${other.name} (${other.subEn}) organize elements through distinct selection/partition rules and swap/write patterns.`,
       currEdge: `${curr.name} fits when its ${curr.avg} average time, ${curr.space} space, and ${curr.stable ? "stable" : "unstable"} behavior match the input.`,
-      otherEdge: `${other.name} fits when its ${other.avg} average time, ${other.space} space, and ${curr.stable ? "stable" : "unstable"} behavior fit better.`,
+      otherEdge: `${other.name} fits when its ${other.avg} average time, ${other.space} space, and ${other.stable ? "stable" : "unstable"} behavior fit better.`,
       shortSpeech: `${curr.name} and ${other.name} trade off time complexity, auxiliary memory, and stability in different ways.`
     };
   }
@@ -660,9 +660,9 @@ const FLOWCHARTS = {
   radix: {
     start: "Bắt đầu (tìm maxVal; exp = 1)",
     step1: "Lặp khi maxVal / exp > 0",
-    cond: "Phân loại chữ số (x / exp) % 10",
-    yesBranch: "Đếm tần suất & cộng dồn",
-    noBranch: "Ghi ngược ổn định vào out",
+    cond: "Hàng số hiện tại còn chữ số?",
+    yesBranch: "Đếm tần suất & ghi ngược ổn định",
+    noBranch: "Thoát vòng lặp hàng số",
     afterLoop: "Ghi lại a (+1 ghi/phần tử); tăng exp *= 10",
     end: "Kết thúc"
   }
@@ -702,6 +702,11 @@ const appSettings = {
   lang: "vi",
   activeTab: "custom"
 };
+
+function formatBigCount(num) {
+  const locale = appSettings.lang === "en" ? "en-US" : "vi-VN";
+  return Number(num || 0).toLocaleString(locale);
+}
 
 const UI_TEXT = {
   vi: {
@@ -1863,6 +1868,7 @@ function generateQuickSteps(inputArr) {
 
   function partition(low, high) {
     partCount += 1;
+    let partSwaps = 0;
     const pivotIdx = high;
     const pivot = a[pivotIdx];
     let i = low - 1;
@@ -1910,6 +1916,7 @@ function generateQuickSteps(inputArr) {
           a[i] = a[j];
           a[j] = tmp;
           stats.swap += 1;
+          partSwaps += 1;
           stats.write += 2;
 
           steps.push(
@@ -1936,6 +1943,7 @@ function generateQuickSteps(inputArr) {
       a[pi] = a[pivotIdx];
       a[pivotIdx] = tmp;
       stats.swap += 1;
+      partSwaps += 1;
       stats.write += 2;
 
       steps.push(
@@ -1959,7 +1967,7 @@ function generateQuickSteps(inputArr) {
       createStepSnapshot(a, stats, {
         badge: "CHỐT ĐÃ YÊN VỊ",
         heading: `Chốt giá trị ${a[pi]} đã yên vị tại chỉ số pi = ${pi}`,
-        desc: pi === pivotIdx && stats.swap === 0
+        desc: pi === pivotIdx && partSwaps === 0
           ? `Chốt đã nằm sẵn ở cuối đoạn [${low}..${high}] nên không cần đổi chỗ; tiếp tục phân hoạch nhánh trái [${low}..${pi - 1}] và nhánh phải [${pi + 1}..${high}].`
           : `Tiếp tục phân hoạch nhánh trái [${low}..${pi - 1}] và nhánh phải [${pi + 1}..${high}].`,
         pointerIndex: pi,
@@ -2293,11 +2301,17 @@ function generateHeapSteps(inputArr) {
     );
 
     sorted.add(end);
+    if (end === 1) {
+      sorted.add(0);
+    }
+
     steps.push(
       createStepSnapshot(a, stats, {
         badge: "CỐ ĐỊNH",
         heading: `Cố định chỉ số ${end} (giá trị a[${end}] = ${a[end]}) và thu gọn đống còn ${end} phần tử`,
-        desc: `Vun lại Max-Heap trên đoạn chỉ số [0..${end - 1}].`,
+        desc: end === 1
+          ? `Chỉ còn 1 phần tử ở chỉ số 0 nên toàn bộ mảng đã sắp xếp xong.`
+          : `Vun lại Max-Heap trên đoạn chỉ số [0..${end - 1}].`,
         sorted: [...sorted],
         vars: [`extract = ${extractIdx}`, `heapSize = ${end}`, `fixedIdx = ${end}`],
         cppLine: 19,
@@ -2305,7 +2319,9 @@ function generateHeapSteps(inputArr) {
       })
     );
 
-    siftDown(end, 0, "PHA 2 · VUN LẠI");
+    if (end > 1) {
+      siftDown(end, 0, "PHA 2 · VUN LẠI");
+    }
   }
 
   const allSorted = Array.from({ length: n }, (_, idx) => idx);
@@ -2920,11 +2936,6 @@ function switchMode(modeKey) {
   els.benchView.classList.toggle("hidden", isViz);
 }
 
-function formatBigCount(num) {
-  const locale = appSettings.lang === "en" ? "en-US" : "vi-VN";
-  return Number(num || 0).toLocaleString(locale);
-}
-
 function renderBenchmarkRows(rows, runningName) {
   const t = UI_TEXT[appSettings.lang] || UI_TEXT.vi;
   const isEn = appSettings.lang === "en";
@@ -3412,6 +3423,7 @@ function runBenchmarkSuite() {
       }
       renderBenchmarkRows(rows, nextName);
     } else if (data.type === "all_done") {
+      benchResultsStale = false;
       stopBenchmarkWorker(t.benchWorkerDone(n), false);
       renderBenchmarkRows(rows, "");
     }
@@ -3599,18 +3611,17 @@ function bindEvents() {
   els.btnRunBench.addEventListener("click", runBenchmarkSuite);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  try {
-    loadSavedSettings();
-    initHeaderLogo();
-    els.arrayInput.value = state.array.join(", ");
-    els.speedValue.textContent = String(state.speedSlider);
-    bindEvents();
-    applyThemeSetting();
-    rebuildSimulation(true);
-    applyLanguageSetting();
-    switchSettingsTab(appSettings.activeTab);
-  } catch (err) {
-    console.error("P-SORTVIS init error:", err);
-  }
-});
+function initApp() {
+  loadSavedSettings();
+  applyThemeSetting();
+  ensureStopButton();
+  ensureStageScaleNote();
+  els.arrayInput.value = state.array.join(", ");
+  els.speedValue.textContent = String(state.speedSlider);
+  bindEvents();
+  state.steps = generateStepsForAlgo(state.algo, state.array);
+  initCodeViewer();
+  applyLanguageSetting();
+}
+
+initApp();
