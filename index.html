@@ -42,49 +42,49 @@
         <span class="tab-badge">01</span>
         <span class="tab-text">
           <strong>Bubble Sort</strong>
-          <span class="algo-tab-sub-label">Nổi bọt</span>
+          <span class="algo-tab-sub-label">Nổi bọt (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="selection">
         <span class="tab-badge">02</span>
         <span class="tab-text">
           <strong>Selection Sort</strong>
-          <span class="algo-tab-sub-label">Chọn</span>
+          <span class="algo-tab-sub-label">Chọn (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="insertion">
         <span class="tab-badge">03</span>
         <span class="tab-text">
           <strong>Insertion Sort</strong>
-          <span class="algo-tab-sub-label">Chèn</span>
+          <span class="algo-tab-sub-label">Chèn (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="quick">
         <span class="tab-badge">04</span>
         <span class="tab-text">
           <strong>Quick Sort</strong>
-          <span class="algo-tab-sub-label">Nhanh</span>
+          <span class="algo-tab-sub-label">Nhanh (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="merge">
         <span class="tab-badge">05</span>
         <span class="tab-text">
           <strong>Merge Sort</strong>
-          <span class="algo-tab-sub-label">Trộn</span>
+          <span class="algo-tab-sub-label">Trộn (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="heap">
         <span class="tab-badge">06</span>
         <span class="tab-text">
           <strong>Heap Sort</strong>
-          <span class="algo-tab-sub-label">Vun đống</span>
+          <span class="algo-tab-sub-label">Vun đống (So sánh)</span>
         </span>
       </button>
       <button type="button" class="algo-tab" data-algo="radix">
         <span class="tab-badge">07</span>
         <span class="tab-text">
           <strong>Radix Sort</strong>
-          <span class="algo-tab-sub-label">Cơ số</span>
+          <span class="algo-tab-sub-label">Cơ số (Theo chữ số)</span>
         </span>
       </button>
     </nav>
@@ -95,23 +95,24 @@
       <div class="comp-pill"><span class="comp-k-worst">Worst</span>: <strong id="comp-worst">O(n²)</strong></div>
       <div class="comp-pill"><span class="comp-k-space">Space</span>: <strong id="comp-space">O(1)</strong></div>
       <div class="comp-pill"><span class="comp-k-mech">Cơ chế</span>: <strong id="comp-mech">So sánh cặp</strong></div>
-      <div id="comp-stable" class="comp-pill stable-yes"><span class="comp-k-stable">Tính ổn định</span>: <strong id="comp-stable-val">Ổn định</strong></div>
+      <div id="comp-stable" class="comp-pill stable-yes"><span class="comp-k-stable">Tính ổn định</span>: <strong id="comp-stable-val">Ổn định (Stable)</strong></div>
     </section>
 
     <main id="viz-view" class="main-grid">
       <div class="left-column">
         <section class="card">
           <div class="card-header-row">
-            <h2 class="card-title"><span class="title-icon">■</span> <span id="label-data-title">Dữ liệu đầu vào</span></h2>
-            <span class="limit-note" id="label-data-limit">1–16 số nguyên (-999..999; Radix: số ≥ 0)</span>
+            <h2 class="card-title"><span class="title-icon">■</span> <span id="label-data-title">Chọn dữ liệu để thử</span></h2>
+            <span class="limit-note" id="label-data-limit">0–16 số nguyên (-999..999)</span>
           </div>
 
           <div class="preset-row">
             <button type="button" class="preset-btn active" data-preset="sample">Mẫu</button>
+            <button type="button" class="preset-btn" data-preset="multidigit">Nhiều chữ số</button>
             <button type="button" class="preset-btn" data-preset="desc">Giảm dần</button>
             <button type="button" class="preset-btn" data-preset="asc">Đã xếp</button>
             <button type="button" class="preset-btn" data-preset="dup">Có trùng</button>
-            <button type="button" class="preset-btn" data-preset="random">Ngẫu nhiên</button>
+            <button type="button" class="preset-btn" data-preset="random">Trộn đều</button>
             <button type="button" class="preset-btn" data-preset="negative">Số âm</button>
             <button type="button" class="preset-btn" data-preset="single">1 phần tử</button>
             <button type="button" class="preset-btn" data-preset="equal">Toàn trùng</button>
@@ -124,7 +125,7 @@
               placeholder="Ví dụ: 2, 5, 1, 7, 8, 3, 6, 4"
               aria-label="Nhập dãy số nguyên"
             />
-            <button type="button" id="btn-apply" class="btn-primary">Áp dụng</button>
+            <button type="button" id="btn-apply" class="btn-primary">▶ Áp dụng</button>
           </div>
           <div id="input-error" class="input-error-banner hidden"></div>
         </section>
@@ -137,7 +138,7 @@
                 <span id="stage-algo-sub">Sắp xếp nổi bọt</span>
               </div>
               <button type="button" id="btn-open-compare" class="btn-compare-inline">
-                ⇄ So sánh thuật toán
+                ⇄ So sánh với thuật toán khác
               </button>
             </div>
             <span id="step-counter" class="step-counter">BƯỚC 1 / 1</span>
@@ -173,7 +174,7 @@
             <span class="legend-item"><i class="dot dot-comparing"></i> <span id="leg-comparing">Đang xét</span></span>
             <span class="legend-item"><i class="dot dot-swapping"></i> <span id="leg-swapping">Đổi chỗ / ghi</span></span>
             <span class="legend-item"><i class="dot dot-unsorted"></i> <span id="leg-unsorted">Chưa xếp</span></span>
-            <span class="legend-item"><i class="dot dot-sorted"></i> <span id="leg-sorted">Đã cố định</span></span>
+            <span class="legend-item"><i class="dot dot-sorted"></i> <span id="leg-sorted">Đã cố định (chốt / đoạn xong)</span></span>
             <span class="legend-item"><i class="dot dot-pivot"></i> <span id="leg-pivot">Chốt</span></span>
             <span class="legend-item"><i class="dot dot-key"></i> <span id="leg-key">Khóa</span></span>
           </div>
@@ -223,11 +224,11 @@
           <div class="plain-diff-grid" id="plain-diff-grid">
             <div class="plain-diff-item">
               <strong id="plain-item-1-title">Xử lý phần tử</strong>
-              <span id="plain-item-1-desc">Bubble đẩy giá trị lớn dần về cuối qua từng cặp kế bên; Selection chọn nhỏ nhất đưa lên đầu; Insertion chèn từng phần tử vào vị trí đúng phía trước.</span>
+              <span id="plain-item-1-desc">Bubble đẩy phần tử lớn dần về cuối qua từng cặp kề nhau; Selection chọn nhỏ nhất đưa lên đầu; Insertion chèn từng phần tử vào vị trí đúng phía trước.</span>
             </div>
             <div class="plain-diff-item">
               <strong id="plain-item-2-title">Chia để trị và theo chữ số</strong>
-              <span id="plain-item-2-desc">Quick phân hoạch quanh chốt; Merge chia đôi và trộn; Heap rút dần đỉnh Max-Heap; Radix phân loại theo từng hàng chữ số.</span>
+              <span id="plain-item-2-desc">Quick phân hoạch quanh chốt; Merge chia đôi và trộn; Heap rút dần gốc Max-Heap; Radix phân loại theo từng hàng chữ số.</span>
             </div>
             <div class="plain-diff-item">
               <strong id="plain-item-3-title">Dữ liệu gần có thứ tự</strong>
@@ -235,7 +236,7 @@
             </div>
             <div class="plain-diff-item">
               <strong id="plain-item-4-title">Bộ nhớ và điều kiện dữ liệu</strong>
-              <span id="plain-item-4-desc">Merge tốn thêm mảng phụ O(n) nhưng ổn định; Radix nhanh với số nguyên không âm có ít chữ số.</span>
+              <span id="plain-item-4-desc">Merge tốn thêm mảng phụ O(n) nhưng ổn định; Radix chạy nhanh với số nguyên có ít chữ số (hỗ trợ cả số âm bằng cách tách dấu/trị tuyệt đối).</span>
             </div>
           </div>
         </section>
@@ -308,7 +309,7 @@
       <div class="card">
         <div class="card-header-row">
           <h2 class="card-title"><span class="title-icon">■</span> <span id="label-bench-title">Đánh giá quy mô lớn (100 – 1.000.000 phần tử)</span></h2>
-          <span class="limit-note" id="label-bench-sub">Thời gian (ms) • Số phép toán</span>
+          <span class="limit-note" id="label-bench-sub">Đo thực tế trên mảng · Thời gian (ms) · Số phép toán</span>
         </div>
 
         <div class="bench-controls">
@@ -327,10 +328,11 @@
           <div class="bench-group">
             <label for="bench-dist" id="label-bench-dist">Dạng dữ liệu:</label>
             <select id="bench-dist">
-              <option value="random" selected>Ngẫu nhiên</option>
+              <option value="random" selected>Trộn đều</option>
               <option value="asc">Đã xếp</option>
               <option value="desc">Giảm dần</option>
-              <option value="dup">Có nhiều phần tử trùng</option>
+              <option value="dup">Có trùng</option>
+              <option value="neg">Số âm</option>
             </select>
           </div>
 
@@ -341,7 +343,7 @@
         <div id="bench-status-banner" class="bench-status-banner hidden"></div>
 
         <p class="bench-note" id="label-bench-note">
-          Với <strong>n ≥ 100.000</strong>, nhóm O(n²) (Bubble, Selection, Insertion) tự bỏ qua để tránh chờ quá lâu; Quick, Merge, Heap và Radix chạy theo từng nhịp để bạn có thể bấm <strong>⏹ Dừng</strong> bất cứ lúc nào. Với Radix Sort, cột đầu thống kê số lượt <em>Xét chữ số</em>.
+          Quy ước đo thực tế 100% từ mã chạy thật: (1) Mỗi thuật toán nhận bản sao mảng độc lập ([...baseArr]) sinh cho kích thước N và dạng dữ liệu đã chọn; ở N ≥ 100.000 nhóm O(n²) tự bỏ qua để tránh treo trình duyệt. (2) Đổi chỗ vs Dịch chuyển: 1 lần Đổi chỗ (Bubble, Selection, Quick, Heap) = +2 Ghi vào mảng chính; ở Insertion Sort, mỗi lần dịch sang phải a[j+1] = a[j] = +1 Dịch chuyển và +1 Ghi, cộng thêm +1 Ghi khi đặt key vào a[j+1]. (3) Merge Sort đếm thực tế số lần ghi vào mảng phụ và ghi ngược về mảng chính; Radix Sort chạy thật trên từng hàng chữ số LSD (có hỗ trợ tách/đảo dấu cho số âm) và đếm thực tế số lần ghi vào mảng tạm + ghi ngược về mảng chính (Đổi chỗ = 0, So sánh = —). (4) Quick Sort ở Benchmark dùng Random Pivot + 3-way partitioning + khử đệ quy để tránh suy biến O(n²) và tràn stack ở 1.000.000 phần tử.
         </p>
 
         <div id="bench-results" class="bench-results"></div>
@@ -367,7 +369,7 @@
             <ul>
               <li>Phân loại ổn định theo từng chữ số từ hàng đơn vị lên hàng cao hơn.</li>
               <li>Độ phức tạp <strong>O(d · (n + k))</strong> với <em>d</em> là số chữ số lớn nhất và <em>k = 10</em>.</li>
-              <li>Áp dụng cho số nguyên không âm; cần xử lý riêng nếu có số âm hoặc khóa phức tạp.</li>
+              <li>Áp dụng cho số nguyên không âm; ở ứng dụng này có thêm bước tách/đảo dấu để xử lý cả số âm.</li>
             </ul>
           </div>
         </div>
@@ -416,20 +418,20 @@
         <div class="settings-plain-section">
           <h3 class="settings-plain-heading" id="help-card-title">Hướng dẫn sử dụng</h3>
           <ul class="settings-plain-list" id="help-card-list">
-            <li><strong>Dữ liệu:</strong> Chọn 1 trong 7 thuật toán, bấm dữ liệu mẫu hoặc nhập 1–16 số nguyên rồi bấm <strong>Áp dụng</strong>.</li>
+            <li><strong>Dữ liệu:</strong> Chọn 1 trong 7 thuật toán, bấm dữ liệu mẫu hoặc nhập tối đa 16 số nguyên rồi bấm <strong>Áp dụng</strong>.</li>
             <li><strong>Mô phỏng:</strong> Dùng <strong>Chạy / Tạm dừng</strong>, <strong>Lùi</strong>, <strong>Tiến</strong>, <strong>Đầu</strong>, <strong>Cuối</strong> và thanh điều chỉnh tốc độ.</li>
-            <li><strong>Màu cột:</strong> Xanh dương là đang xét; đỏ là đổi chỗ hoặc ghi; xanh lá là đã cố định; tím/vàng là chốt hoặc khóa.</li>
-            <li><strong>Đánh giá quy mô lớn:</strong> Chuyển sang tab <strong>Đánh giá quy mô lớn</strong> để đo thời gian và số phép toán theo kích thước mảng.</li>
+            <li><strong>Màu cột:</strong> Xanh dương là đang xét; đỏ là đổi chỗ hoặc ghi vào mảng; xanh lá là chốt đã yên vị trí cuối hoặc đoạn đã cố định; tím/vàng là chốt hoặc khóa.</li>
+            <li><strong>Đánh giá quy mô lớn:</strong> Chuyển sang tab <strong>Đánh giá quy mô lớn</strong> để chạy thực tế cả 7 thuật toán theo kích thước mảng.</li>
           </ul>
         </div>
 
         <div class="settings-plain-section">
           <h3 class="settings-plain-heading" id="about-card-title">Giới thiệu P-SORTVIS</h3>
           <ul class="settings-plain-list" id="about-card-list">
-            <li><strong>Mục đích:</strong> Trực quan hóa từng bước thuật toán sắp xếp, lưu đồ khối, mã nguồn C++/Python và kiểm thử hiệu năng trên tập dữ liệu lớn.</li>
-            <li><strong>So sánh:</strong> Số lần đối chiếu giá trị phần tử hoặc kiểm tra điều kiện sắp xếp.</li>
-            <li><strong>Đổi chỗ:</strong> Số lần hoán đổi vị trí giữa hai phần tử.</li>
-            <li><strong>Ghi dữ liệu:</strong> Số lần ghi giá trị vào mảng chính (1 lần đổi chỗ tính là 2 lần ghi; biến tạm và chỉ số không tính).</li>
+            <li><strong>Mục đích:</strong> Trực quan hóa từng bước thuật toán sắp xếp, lưu đồ khối, mã nguồn C++/Python và kiểm thử hiệu năng thực tế trên tập dữ liệu lớn.</li>
+            <li><strong>So sánh:</strong> Số lần đối chiếu giá trị phần tử/điều kiện (với Radix Sort là — vì phân loại theo chữ số).</li>
+            <li><strong>Đổi chỗ / Dịch chuyển:</strong> Số lần hoán đổi cặp phần tử (1 đổi chỗ = +2 ghi) hoặc số lần dịch chuyển phần tử sang phải ở Insertion Sort (+1 dịch, +1 ghi mỗi lần dịch, +1 ghi khi đặt key).</li>
+            <li><strong>Ghi dữ liệu:</strong> Đếm số lần ghi giá trị vào mảng chính (và mảng đệm/thùng chứa ở chế độ benchmark thực thi thật).</li>
           </ul>
 
           <div class="project-meta-lines" id="project-meta-lines">
