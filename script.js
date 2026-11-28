@@ -324,8 +324,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: 1 Ghi dữ liệu = 1 lần ghi vào mảng chính a[k] (1 lần hoán đổi ghi vào 2 vị trí của mảng chính nên = 2 Ghi dữ liệu; biến tạm và chỉ số không tính).",
-    conventionEn: "Rule: 1 Write = 1 main-array assignment a[k] (1 swap updates 2 main-array slots = 2 Writes; temp vars and loop indices are not counted).",
+    convention: "Quy ước thống nhất: 1 lần Đổi chỗ (swap) cập nhật 2 vị trí trên mảng chính = +2 Ghi dữ liệu (biến tạm và chỉ số không tính).",
+    conventionEn: "Unified rule: 1 Swap updates 2 main-array slots = +2 Writes (temp variables and loop indices are not counted).",
     best: "O(n)",
     avg: "O(n²)",
     worst: "O(n²)",
@@ -358,8 +358,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: 1 Ghi dữ liệu = 1 lần ghi vào mảng chính a[k] (1 lần hoán đổi ghi vào 2 vị trí của mảng chính nên = 2 Ghi dữ liệu; biến tạm và chỉ số không tính).",
-    conventionEn: "Rule: 1 Write = 1 main-array assignment a[k] (1 swap updates 2 main-array slots = 2 Writes; temp vars and loop indices are not counted).",
+    convention: "Quy ước thống nhất: 1 lần Đổi chỗ (swap) cập nhật 2 vị trí trên mảng chính = +2 Ghi dữ liệu (biến tạm và chỉ số không tính).",
+    conventionEn: "Unified rule: 1 Swap updates 2 main-array slots = +2 Writes (temp variables and loop indices are not counted).",
     best: "O(n²)",
     avg: "O(n²)",
     worst: "O(n²)",
@@ -392,8 +392,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SHIFTS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: Insertion Sort dịch chuyển phần tử sang phải (DỊCH CHUYỂN = số lần dịch a[j+1] = a[j]) rồi gán key vào vị trí chèn; 1 Ghi dữ liệu = 1 lần ghi vào mảng chính a[k].",
-    conventionEn: "Rule: Insertion Sort shifts elements right (SHIFTS = number of a[j+1] = a[j] shifts) then assigns key; 1 Write = 1 assignment into main array a[k].",
+    convention: "Quy ước thống nhất: mỗi lần dịch sang phải (a[j+1] = a[j]) = +1 Dịch chuyển và +1 Ghi; đặt key vào vị trí mới (a[j+1] = key) = +1 Ghi.",
+    conventionEn: "Unified rule: each right shift (a[j+1] = a[j]) = +1 Shift and +1 Write; placing key (a[j+1] = key) = +1 Write.",
     best: "O(n)",
     avg: "O(n²)",
     worst: "O(n²)",
@@ -401,8 +401,8 @@ const ALGO_META = {
     stable: true,
     stableLabel: "Ổn định (Stable)",
     stableLabelEn: "Stable",
-    idea: "Duy trì tiền tố [0..i - 1] đã có thứ tự; lấy giá trị khóa key = a[i], dịch các phần tử lớn hơn key sang phải rồi gán key vào chỉ số j + 1.",
-    ideaEn: "Maintain a sorted prefix [0..i - 1]; take key = a[i], shift larger elements right, and assign key at index j + 1.",
+    idea: "Duy trì tiền tố [0..i - 1] đã có thứ tự; lấy giá trị khóa key = a[i], dịch các phần tử lớn hơn key sang phải (+1 Ghi mỗi lần dịch) rồi gán key vào chỉ số j + 1 (+1 Ghi).",
+    ideaEn: "Maintain a sorted prefix [0..i - 1]; take key = a[i], shift elements > key right (+1 Write per shift), then write key at j + 1 (+1 Write).",
     complexity: "Tốt nhất O(n) trên mảng đã có thứ tự; Trung bình và Xấu nhất O(n²).",
     complexityEn: "Best O(n) on already-sorted arrays; Average and Worst O(n²).",
     spaceDetail: "O(1): chỉ dùng vài biến chỉ số và biến lưu giá trị khóa key.",
@@ -426,8 +426,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: 1 Ghi dữ liệu = 1 lần ghi vào mảng chính a[k] (1 lần hoán đổi ghi vào 2 vị trí của mảng chính nên = 2 Ghi dữ liệu). Mô phỏng dùng Lomuto (pivot = a[high]).",
-    conventionEn: "Rule: 1 Write = 1 main-array assignment a[k] (1 swap updates 2 main-array slots = 2 Writes). Visualizer uses Lomuto partition (pivot = a[high]).",
+    convention: "Quy ước thống nhất: 1 lần Đổi chỗ (swap) cập nhật 2 vị trí trên mảng chính = +2 Ghi dữ liệu. Mô phỏng dùng Lomuto (pivot = a[high]).",
+    conventionEn: "Unified rule: 1 Swap updates 2 main-array slots = +2 Writes. Visualizer uses Lomuto partition (pivot = a[high]).",
     best: "O(n log n)",
     avg: "O(n log n)",
     worst: "O(n²)",
@@ -460,8 +460,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: Merge Sort không đổi chỗ từng cặp mà trộn ghi từ mảng tạm L/R vào mảng chính a[k] (mỗi lần ghi vào a[k] = 1 Ghi dữ liệu ở chế độ trực quan).",
-    conventionEn: "Rule: Merge Sort merges elements from temp halves L/R into main array a[k] (each write to a[k] = 1 Write in visualizer mode).",
+    convention: "Quy ước thống nhất: mỗi lần ghi phần tử vào mảng chính a[k] = +1 Ghi dữ liệu (không hoán đổi cặp).",
+    conventionEn: "Unified rule: each write to main array a[k] = +1 Write (no pairwise swaps).",
     best: "O(n log n)",
     avg: "O(n log n)",
     worst: "O(n log n)",
@@ -494,8 +494,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "So sánh cặp",
     mechanismEn: "Pairwise comparison",
-    convention: "Quy ước: 1 Ghi dữ liệu = 1 lần ghi vào mảng chính a[k] (1 lần hoán đổi = 2 Ghi dữ liệu). Bộ đếm Tổng lần vun tính cả Pha 1 (xây Heap) và Pha 2 (vun lại đống).",
-    conventionEn: "Rule: 1 Write = 1 main-array assignment a[k] (1 swap = 2 Writes). Sift calls count both Phase 1 (build Heap) and Phase 2 (extract & sift down).",
+    convention: "Quy ước thống nhất: 1 lần Đổi chỗ (swap) cập nhật 2 vị trí trên mảng chính = +2 Ghi dữ liệu. Tổng lần vun tính cả Pha 1 và Pha 2.",
+    conventionEn: "Unified rule: 1 Swap updates 2 main-array slots = +2 Writes. Sift calls count both Phase 1 and Phase 2.",
     best: "O(n log n)",
     avg: "O(n log n)",
     worst: "O(n log n)",
@@ -528,8 +528,8 @@ const ALGO_META = {
     swapLabelTitleEn: "SWAPS",
     mechanism: "Theo chữ số",
     mechanismEn: "Digit-based",
-    convention: "Quy ước: Radix Sort (cơ số 10) phân loại theo chữ số/bucket nên không so sánh cặp khóa (—); mỗi lần ghi ngược phần tử về mảng chính a[i] = 1 Ghi dữ liệu.",
-    conventionEn: "Rule: Base-10 Radix Sort distributes items by digit buckets rather than key comparisons (—); each write back to main array a[i] = 1 Write.",
+    convention: "Quy ước thống nhất: Radix Sort xếp theo chữ số nên không so sánh cặp khóa (—); mỗi lần ghi phần tử vào mảng chính a[i] = +1 Ghi dữ liệu.",
+    conventionEn: "Unified rule: Radix Sort sorts by digits without key comparisons (—); each write into main array a[i] = +1 Write.",
     best: "O(d · (n + k))",
     avg: "O(d · (n + k))",
     worst: "O(d · (n + k))",
@@ -545,8 +545,8 @@ const ALGO_META = {
     spaceDetailEn: "O(n + k): uses an output array of size n for stable placement and a 10-bucket count array.",
     reason: "Ổn định vì duyệt ngược từ cuối mảng khi ghi vào mảng tạm, giữ nguyên thứ tự các phần tử cùng chữ số.",
     reasonEn: "Stable because iterating backward when placing items preserves relative order within each digit bucket.",
-    why: "Tập lớn số nguyên không âm có độ dài chữ số nhỏ hoặc cố định.",
-    whyEn: "Large non-negative integer sets with small or bounded digit counts."
+    why: "Tập lớn số nguyên không âm (hoặc số nguyên tách dấu âm/dương) có độ dài chữ số nhỏ hoặc cố định.",
+    whyEn: "Large integer sets (non-negative directly, or negative/non-negative split by sign) with small or bounded digit counts."
   }
 };
 
@@ -564,11 +564,11 @@ function buildQuickPairComparison(currKey, otherKey) {
       return {
         diffWay: `${rAlgo.name} partitions items stably by digit place without pairwise comparisons, whereas ${cAlgo.name} compares elements directly.`,
         currEdge: isCurrRadix
-          ? `${rAlgo.name} excels on large non-negative integer arrays when digit count d is small.`
-          : `${cAlgo.name} handles negative values, floats, strings, and custom comparison rules.`,
+          ? `${rAlgo.name} excels on large integer arrays when digit count d is small.`
+          : `${cAlgo.name} handles floats, arbitrary objects, and custom comparison rules.`,
         otherEdge: isCurrRadix
           ? `${cAlgo.name} works across general data types without needing an O(n) output buffer.`
-          : `${rAlgo.name} scales linearly with n on non-negative integers with bounded digits.`,
+          : `${rAlgo.name} scales linearly with n on integers with bounded digits.`,
         shortSpeech: `${cAlgo.name} compares element pairs directly, while ${rAlgo.name} groups items stably by digit place.`
       };
     }
@@ -576,11 +576,11 @@ function buildQuickPairComparison(currKey, otherKey) {
     return {
       diffWay: `${rAlgo.name} xếp ổn định theo từng hàng chữ số mà không so sánh cặp trực tiếp, còn ${cAlgo.name} so sánh trực tiếp giá trị giữa các phần tử.`,
       currEdge: isCurrRadix
-        ? `${rAlgo.name} nổi bật trên mảng lớn số nguyên không âm có ít chữ số.`
-        : `${cAlgo.name} áp dụng được cho số âm, số thực, chuỗi và tiêu chí so sánh tùy biến.`,
+        ? `${rAlgo.name} nổi bật trên mảng lớn số nguyên có ít chữ số.`
+        : `${cAlgo.name} áp dụng được cho số thực, cấu trúc phức tạp và tiêu chí so sánh tùy biến.`,
       otherEdge: isCurrRadix
         ? `${cAlgo.name} không phụ thuộc vào số chữ số và không cần mảng phụ theo n.`
-        : `${rAlgo.name} chạy tuyến tính theo n khi dữ liệu là số nguyên không âm ít chữ số.`,
+        : `${rAlgo.name} chạy tuyến tính theo n khi dữ liệu là số nguyên ít chữ số.`,
       shortSpeech: `${cAlgo.name} đối chiếu từng cặp phần tử, còn ${rAlgo.name} phân loại ổn định theo từng chữ số.`
     };
   }
@@ -589,7 +589,7 @@ function buildQuickPairComparison(currKey, otherKey) {
     return {
       diffWay: `${curr.name} (${curr.subEn}) and ${other.name} (${other.subEn}) organize elements through distinct selection/partition rules and swap/write patterns.`,
       currEdge: `${curr.name} fits when its ${curr.avg} average time, ${curr.space} space, and ${curr.stable ? "stable" : "unstable"} behavior match the input.`,
-      otherEdge: `${other.name} fits when its ${other.avg} average time, ${other.space} space, and ${other.stable ? "stable" : "unstable"} behavior fit better.`,
+      otherEdge: `${other.name} fits when its ${other.avg} average time, ${other.space} space, and ${curr.stable ? "stable" : "unstable"} behavior fit better.`,
       shortSpeech: `${curr.name} and ${other.name} trade off time complexity, auxiliary memory, and stability in different ways.`
     };
   }
@@ -607,8 +607,8 @@ const FLOWCHARTS = {
     start: "Bắt đầu (mảng a, n)",
     step1: "Lượt i = 0..n-2; changed = false; duyệt j = 0..n-2-i",
     cond: "a[j] > a[j+1]?",
-    yesBranch: "swap(a[j], a[j+1]); changed = true; tiếp j",
-    noBranch: "Giữ nguyên vị trí; tiếp j",
+    yesBranch: "swap(a[j], a[j+1]) (+2 ghi); changed = true",
+    noBranch: "Giữ nguyên vị trí",
     afterLoop: "Hết vòng j: kiểm tra !changed → dừng sớm / tiếp i",
     end: "Kết thúc"
   },
@@ -616,45 +616,45 @@ const FLOWCHARTS = {
     start: "Bắt đầu (mảng a, n)",
     step1: "i = 0..n-2; minIdx = i; duyệt j = i+1..n-1",
     cond: "a[j] < a[minIdx]?",
-    yesBranch: "Cập nhật minIdx = j; tiếp j",
-    noBranch: "Giữ minIdx hiện tại; tiếp j",
-    afterLoop: "Hết vòng j: nếu minIdx != i → swap(a[i], a[minIdx])",
+    yesBranch: "Cập nhật minIdx = j",
+    noBranch: "Giữ minIdx hiện tại",
+    afterLoop: "Hết vòng j: nếu minIdx != i → swap (+2 ghi)",
     end: "Kết thúc"
   },
   insertion: {
     start: "Bắt đầu (mảng a, n)",
     step1: "i = 1..n-1; key = a[i]; j = i-1",
     cond: "j >= 0 và a[j] > key?",
-    yesBranch: "a[j+1] = a[j]; j-- (lặp kiểm tra)",
+    yesBranch: "a[j+1] = a[j] (+1 dịch, +1 ghi); j--",
     noBranch: "Dừng vòng dịch",
-    afterLoop: "Gán a[j+1] = key; tiếp i",
+    afterLoop: "Gán a[j+1] = key (+1 ghi); tiếp i",
     end: "Kết thúc"
   },
   quick: {
     start: "Bắt đầu quickSort(low, high)",
     step1: "low < high? pivot = a[high]; i = low-1; duyệt j",
     cond: "a[j] <= pivot?",
-    yesBranch: "i++; swap(a[i], a[j]); tiếp j",
-    noBranch: "Giữ ở vùng > pivot; tiếp j",
-    afterLoop: "swap(a[i+1], a[high]); đệ quy 2 nhánh",
+    yesBranch: "i++; swap(a[i], a[j]) (+2 ghi)",
+    noBranch: "Giữ ở vùng > pivot",
+    afterLoop: "swap(a[i+1], a[high]) (+2 ghi); đệ quy 2 nhánh",
     end: "Kết thúc"
   },
   merge: {
     start: "Bắt đầu mergeSort(left, right)",
     step1: "left < right? Chia tại mid; tách L, R",
     cond: "L[i] <= R[j]?",
-    yesBranch: "Ghi L[i++] vào a[k++]",
-    noBranch: "Ghi R[j++] vào a[k++]",
-    afterLoop: "Ghi phần dư L hoặc R vào a[k++]",
+    yesBranch: "Ghi L[i++] vào a[k++] (+1 ghi)",
+    noBranch: "Ghi R[j++] vào a[k++] (+1 ghi)",
+    afterLoop: "Ghi phần dư L hoặc R vào a[k++] (+1 ghi/lần)",
     end: "Kết thúc"
   },
   heap: {
     start: "Bắt đầu xây Max-Heap (Pha 1)",
     step1: "siftDown tìm largest trong (i, l, r)",
     cond: "largest != i?",
-    yesBranch: "swap(a[i], a[largest]); siftDown tiếp",
+    yesBranch: "swap(a[i], a[largest]) (+2 ghi); siftDown tiếp",
     noBranch: "Đạt tính chất Max-Heap",
-    afterLoop: "Pha 2: swap(a[0], a[end]); siftDown(end, 0)",
+    afterLoop: "Pha 2: swap(a[0], a[end]) (+2 ghi); siftDown(end, 0)",
     end: "Kết thúc"
   },
   radix: {
@@ -663,7 +663,7 @@ const FLOWCHARTS = {
     cond: "Phân loại chữ số (x / exp) % 10",
     yesBranch: "Đếm tần suất & cộng dồn",
     noBranch: "Ghi ngược ổn định vào out",
-    afterLoop: "Gán lại a; tăng exp *= 10",
+    afterLoop: "Ghi lại a (+1 ghi/phần tử); tăng exp *= 10",
     end: "Kết thúc"
   }
 };
@@ -711,7 +711,7 @@ const UI_TEXT = {
     modeViz: "Trực quan từng bước",
     modeBench: "Đánh giá quy mô lớn",
     dataTitle: "Chọn dữ liệu để thử",
-    dataLimit: "0–16 số nguyên (-999..999; Radix: số ≥ 0)",
+    dataLimit: "0–16 số nguyên (-999..999)",
     applyBtn: "▶ Áp dụng",
     compareBtn: "⇄ So sánh với thuật toán khác",
     swapLabel: "ĐỔI CHỖ",
@@ -772,18 +772,18 @@ const UI_TEXT = {
     plain3Title: "Dữ liệu gần có thứ tự",
     plain3Desc: "Bubble (có cờ dừng sớm) và Insertion chạy nhanh trên dữ liệu đã hoặc gần có thứ tự; Selection vẫn quét hết phần còn lại.",
     plain4Title: "Bộ nhớ và điều kiện dữ liệu",
-    plain4Desc: "Merge tốn thêm mảng phụ O(n) nhưng ổn định; Radix chạy nhanh với số nguyên không âm có ít chữ số.",
+    plain4Desc: "Merge tốn thêm mảng phụ O(n) nhưng ổn định; Radix chạy nhanh với số nguyên có ít chữ số (hỗ trợ cả số âm bằng cách tách dấu/trị tuyệt đối).",
     benchTitle: "Đánh giá quy mô lớn (100 – 1.000.000 phần tử)",
-    benchMetricNote: "Thời gian (ms) · Số phép toán",
+    benchMetricNote: "Đo thực tế trên mảng · Thời gian (ms) · Số phép toán",
     benchSizeLabel: "Số phần tử (n):",
     benchDistLabel: "Dạng dữ liệu:",
     benchRunBtn: "Chạy đánh giá",
     benchStopBtn: "⏹ Dừng",
     benchScopeBanner: (algoName) =>
-      `Đánh giá đồng thời cả 7 thuật toán trên cùng một bộ dữ liệu chuẩn (thuật toán đang chọn ở thanh trên: ${algoName} được tô nổi bật để tiện đối chiếu).`,
+      `Chạy thực tế đồng thời cả 7 thuật toán trên bản sao độc lập của cùng một mảng đầu vào (thuật toán đang chọn ở thanh trên: ${algoName} được tô nổi bật).`,
     benchSelectedBadge: "Đang chọn",
     benchFootnote:
-      "Quy ước đo thực tế: (1) Bảng luôn chạy đồng thời cả 7 thuật toán trên cùng một mảng dữ liệu gốc (dùng chung miền giá trị [1..N] cho Ngẫu nhiên / Đã xếp / Giảm dần để đảm bảo tính công bằng số chữ số); riêng N ≥ 100.000 nhóm O(n²) (Bubble, Selection, Insertion) tự bỏ qua để tránh treo trình duyệt. (2) Đổi chỗ vs Ghi: Bubble, Selection, Quick và Heap đếm số lần hoán đổi cặp (1 Đổi chỗ = 2 Ghi vào mảng chính); Insertion Sort không swap từng cặp mà dịch chuyển phần tử sang phải nên hiển thị Dịch chuyển (mỗi bước dịch a[j+1] = a[j] tính 1 Dịch chuyển + 1 Ghi, cộng thêm 1 Ghi khi chèn key). (3) Riêng đếm Ghi ở nhóm dùng bộ nhớ phụ: Merge Sort tính cả thao tác ghi sang mảng phụ và chép ngược về mảng chính; Radix Sort tính tổng số thao tác phân phối vào các thùng chứa (buckets) và thu gom lại qua d hàng chữ số (Đổi chỗ = 0, So sánh = —). (4) Quick Sort ở Benchmark kết hợp chọn chốt ngẫu nhiên (Random Pivot), phân hoạch 3 chiều (3-way partitioning) và khử đệ quy để tránh suy biến O(n²) và tràn ngăn xếp (Call Stack) ở quy mô 1.000.000 phần tử.",
+      "Quy ước đo thực tế 100% từ mã chạy thật: (1) Mỗi thuật toán nhận bản sao mảng độc lập ([...baseArr]) sinh cho kích thước N và dạng dữ liệu đã chọn; ở N ≥ 100.000 nhóm O(n²) tự bỏ qua để tránh treo trình duyệt. (2) Đổi chỗ vs Dịch chuyển: 1 lần Đổi chỗ (Bubble, Selection, Quick, Heap) = +2 Ghi vào mảng chính; ở Insertion Sort, mỗi lần dịch sang phải a[j+1] = a[j] = +1 Dịch chuyển và +1 Ghi, cộng thêm +1 Ghi khi đặt key vào a[j+1]. (3) Merge Sort đếm thực tế số lần ghi vào mảng phụ và ghi ngược về mảng chính; Radix Sort chạy thật trên từng hàng chữ số LSD (có hỗ trợ tách/đảo dấu cho số âm) và đếm thực tế số lần ghi vào mảng tạm + ghi ngược về mảng chính (Đổi chỗ = 0, So sánh = —). (4) Quick Sort ở Benchmark dùng Random Pivot + 3-way partitioning + khử đệ quy để tránh suy biến O(n²) và tràn stack ở 1.000.000 phần tử.",
     benchSkipped: "Bỏ qua do N ≥ 100.000",
     benchRunningChip: "Đang chạy...",
     benchQueuedChip: "Chờ lượt",
@@ -795,22 +795,22 @@ const UI_TEXT = {
     benchParamChangedEmpty: (n, distLabel) =>
       `Đã chọn cấu hình ${formatBigCount(n)} phần tử (${distLabel}) — nhấn "Chạy đánh giá" để bắt đầu đo cả 7 thuật toán.`,
     benchHeavyQuadraticHint: (n) =>
-      `Đang đo ${formatBigCount(n)} phần tử — nhóm O(n²) có thể mất vài giây, vui lòng đợi hoặc bấm "⏹ Dừng".`,
-    benchWorkerRunning: (n) => `Đang chạy đánh giá cả 7 thuật toán (${formatBigCount(n)} phần tử) — bấm "⏹ Dừng" bất cứ lúc nào.`,
-    benchWorkerStep: (name, idx, total) => `Đang đo ${name} (${idx}/${total})...`,
-    benchWorkerDone: (n) => `Hoàn tất đo cả 7 thuật toán trên ${formatBigCount(n)} phần tử.`,
-    benchWorkerStopped: "Đã dừng đánh giá. Bạn có thể chọn kích thước khác và bấm Chạy đánh giá.",
+      `Đang chạy thật trên ${formatBigCount(n)} phần tử — nhóm O(n²) có thể mất vài giây, vui lòng đợi hoặc bấm "⏹ Dừng".`,
+    benchWorkerRunning: (n) => `Đang chạy đánh giá thực tế cả 7 thuật toán (${formatBigCount(n)} phần tử) — bấm "⏹ Dừng" bất cứ lúc nào.`,
+    benchWorkerStep: (name, idx, total) => `Đang chạy thực tế ${name} (${idx}/${total})...`,
+    benchWorkerDone: (n) => `Hoàn tất chạy đánh giá thực tế cả 7 thuật toán trên ${formatBigCount(n)} phần tử.`,
+    benchWorkerStopped: "Đã dừng đánh giá và hủy tiến trình đang chạy. Bạn có thể chọn cấu hình và bấm Chạy đánh giá.",
     helpItems: [
       "<strong>Dữ liệu:</strong> Chọn 1 trong 7 thuật toán, bấm dữ liệu mẫu hoặc nhập tối đa 16 số nguyên rồi bấm <strong>Áp dụng</strong>.",
       "<strong>Mô phỏng:</strong> Dùng <strong>Chạy / Tạm dừng</strong>, <strong>Lùi</strong>, <strong>Tiến</strong>, <strong>Đầu</strong>, <strong>Cuối</strong> và thanh điều chỉnh tốc độ.",
       "<strong>Màu cột:</strong> Xanh dương là đang xét; đỏ là đổi chỗ hoặc ghi vào mảng; xanh lá là chốt đã yên vị trí cuối hoặc đoạn đã cố định; tím/vàng là chốt hoặc khóa.",
-      "<strong>Đánh giá quy mô lớn:</strong> Chuyển sang tab <strong>Đánh giá quy mô lớn</strong> để đo đồng thời cả 7 thuật toán theo kích thước mảng."
+      "<strong>Đánh giá quy mô lớn:</strong> Chuyển sang tab <strong>Đánh giá quy mô lớn</strong> để chạy thực tế cả 7 thuật toán theo kích thước mảng."
     ],
     aboutItems: [
-      "<strong>Mục đích:</strong> Trực quan hóa từng bước thuật toán sắp xếp, lưu đồ khối, mã nguồn C++/Python và kiểm thử hiệu năng trên tập dữ liệu lớn.",
-      "<strong>So sánh:</strong> Số lần đối chiếu giá trị phần tử/điều kiện (với Radix Sort là — vì phân loại theo chữ số/bucket).",
-      "<strong>Đổi chỗ / Dịch chuyển:</strong> Số lần hoán đổi cặp phần tử (hoặc số lần dịch chuyển phần tử ở Insertion Sort).",
-      "<strong>Ghi dữ liệu:</strong> 1 Ghi dữ liệu = 1 lần ghi giá trị vào mảng chính a[k] (1 lần hoán đổi ghi vào 2 vị trí của mảng chính nên = 2 Ghi dữ liệu; biến tạm và chỉ số không tính)."
+      "<strong>Mục đích:</strong> Trực quan hóa từng bước thuật toán sắp xếp, lưu đồ khối, mã nguồn C++/Python và kiểm thử hiệu năng thực tế trên tập dữ liệu lớn.",
+      "<strong>So sánh:</strong> Số lần đối chiếu giá trị phần tử/điều kiện (với Radix Sort là — vì phân loại theo chữ số).",
+      "<strong>Đổi chỗ / Dịch chuyển:</strong> Số lần hoán đổi cặp phần tử (1 đổi chỗ = +2 ghi) hoặc số lần dịch chuyển phần tử sang phải ở Insertion Sort (+1 dịch, +1 ghi mỗi lần dịch, +1 ghi khi đặt key).",
+      "<strong>Ghi dữ liệu:</strong> Đếm số lần ghi giá trị vào mảng chính (và mảng đệm/thùng chứa ở chế độ benchmark thực thi thật)."
     ],
     projectMeta: [
       "<strong>Đề tài:</strong> P-SORTVIS — Trực quan hóa thuật toán sắp xếp",
@@ -838,7 +838,7 @@ const UI_TEXT = {
     modeViz: "Visualizer",
     modeBench: "Benchmark",
     dataTitle: "Input data",
-    dataLimit: "0–16 integers (-999..999; Radix: integers ≥ 0)",
+    dataLimit: "0–16 integers (-999..999)",
     applyBtn: "▶ Apply",
     compareBtn: "⇄ Compare algorithms",
     swapLabel: "SWAPS",
@@ -899,18 +899,18 @@ const UI_TEXT = {
     plain3Title: "Nearly sorted input",
     plain3Desc: "Bubble (with early stop) and Insertion run fast on sorted/nearly sorted data; Selection still scans the remaining suffix.",
     plain4Title: "Memory & input constraints",
-    plain4Desc: "Merge uses O(n) extra space but stays stable; Radix is fast on non-negative integers with bounded digits.",
+    plain4Desc: "Merge uses O(n) extra space but stays stable; Radix runs by digit place (supporting negatives via sign splitting/reversal).",
     benchTitle: "Large-scale benchmark (100 – 1,000,000 items)",
-    benchMetricNote: "Time (ms) · Operation counts",
+    benchMetricNote: "Real array execution · Time (ms) · Operation counts",
     benchSizeLabel: "Array size (n):",
     benchDistLabel: "Distribution:",
     benchRunBtn: "Run benchmark",
     benchStopBtn: "⏹ Stop",
     benchScopeBanner: (algoName) =>
-      `Evaluates all 7 algorithms together on the same standardized dataset (selected algorithm above: ${algoName} is highlighted for easy comparison).`,
+      `Executes all 7 algorithms for real on independent copies of the generated array (selected algorithm above: ${algoName} is highlighted).`,
     benchSelectedBadge: "Selected",
     benchFootnote:
-      "Benchmark rules: (1) Evaluates all 7 algorithms together on a shared base dataset (using the same [1..N] domain across Random, Sorted, and Reversed inputs so digit counts stay consistent); for N ≥ 100,000, O(n²) algorithms (Bubble, Selection, Insertion) are skipped to prevent browser freeze. (2) Swaps vs Writes: Bubble, Selection, Quick, and Heap count pairwise swaps (1 Swap = 2 main-array Writes); Insertion Sort shifts elements right instead of swapping pairs, displaying Shifts (each a[j+1] = a[j] counts 1 Shift + 1 Write, plus 1 Write when placing key). (3) Auxiliary-memory writes: Merge Sort counts both auxiliary buffer writes and main-array copy-backs; Radix Sort counts bucket distributions and main-array collections across d digits (Swaps = 0, Comparisons = —). (4) Benchmark Quick Sort combines Random Pivot selection, 3-way partitioning, and iterative tail-recursion elimination to prevent O(n²) degradation and Call Stack overflow at 1,000,000 items.",
+      "Real-execution rules: (1) Each algorithm runs for real on its own copy of the generated array for size N and distribution; for N ≥ 100,000, O(n²) algorithms are skipped to prevent UI freeze. (2) Swaps vs Shifts: 1 Swap (Bubble, Selection, Quick, Heap) = +2 main-array Writes; in Insertion Sort, each right shift a[j+1] = a[j] = +1 Shift and +1 Write, plus +1 Write when placing key at a[j+1]. (3) Merge Sort counts actual buffer writes and main-array copy-backs; Radix Sort runs real LSD digit passes (splitting/reversing negative values cleanly) and counts actual output/main-array writes (Swaps = 0, Comparisons = —). (4) Benchmark Quick Sort uses Random Pivot + 3-way partitioning + iterative stack to prevent O(n²) degradation and stack overflow at 1,000,000 items.",
     benchSkipped: "Skipped for N ≥ 100,000",
     benchRunningChip: "Running...",
     benchQueuedChip: "Queued",
@@ -920,24 +920,24 @@ const UI_TEXT = {
     benchParamChangedStale: (n, distLabel) =>
       `Showing results from the previous run — click "Run benchmark" to update for the new setup (${formatBigCount(n)} items · ${distLabel}).`,
     benchParamChangedEmpty: (n, distLabel) =>
-      `Selected ${formatBigCount(n)} items (${distLabel}) — click "Run benchmark" to measure all 7 algorithms.`,
+      `Selected ${formatBigCount(n)} items (${distLabel}) — click "Run benchmark" to run all 7 algorithms.`,
     benchHeavyQuadraticHint: (n) =>
-      `Measuring ${formatBigCount(n)} items — O(n²) algorithms may take a few seconds; wait or click "⏹ Stop".`,
-    benchWorkerRunning: (n) => `Benchmarking all 7 algorithms (${formatBigCount(n)} items) — click "⏹ Stop" anytime.`,
-    benchWorkerStep: (name, idx, total) => `Measuring ${name} (${idx}/${total})...`,
-    benchWorkerDone: (n) => `Finished benchmarking all 7 algorithms on ${formatBigCount(n)} items.`,
-    benchWorkerStopped: "Benchmark stopped. Select a size and click Run benchmark.",
+      `Running for real on ${formatBigCount(n)} items — O(n²) algorithms may take a few seconds; wait or click "⏹ Stop".`,
+    benchWorkerRunning: (n) => `Running real benchmark for all 7 algorithms (${formatBigCount(n)} items) — click "⏹ Stop" anytime.`,
+    benchWorkerStep: (name, idx, total) => `Running ${name} (${idx}/${total})...`,
+    benchWorkerDone: (n) => `Finished real benchmark for all 7 algorithms on ${formatBigCount(n)} items.`,
+    benchWorkerStopped: "Benchmark stopped and cancelled. Select a setup and click Run benchmark.",
     helpItems: [
       "<strong>Data:</strong> Pick one of 7 algorithms, choose a preset or enter up to 16 integers, then click <strong>Apply</strong>.",
       "<strong>Playback:</strong> Use <strong>Run / Pause</strong>, <strong>Prev</strong>, <strong>Next</strong>, <strong>First</strong>, <strong>Last</strong>, and the speed slider.",
       "<strong>Bar colors:</strong> Blue is inspecting; red is swap or array write; teal marks final pivot placement or sorted regions; purple/amber mark pivot or key.",
-      "<strong>Benchmark:</strong> Switch to <strong>Benchmark</strong> to measure all 7 algorithms together across array sizes."
+      "<strong>Benchmark:</strong> Switch to <strong>Benchmark</strong> to run all 7 algorithms for real across array sizes."
     ],
     aboutItems: [
-      "<strong>Purpose:</strong> Step-by-step sorting visualizer, flowcharts, C++/Python snippets, and large-scale benchmarks.",
+      "<strong>Purpose:</strong> Step-by-step sorting visualizer, flowcharts, C++/Python snippets, and real large-scale benchmarks.",
       "<strong>Comparisons:</strong> Element/condition comparisons (shown as — for Radix Sort since it sorts by digit buckets).",
-      "<strong>Swaps / Shifts:</strong> Pairwise swaps performed (or element shifts in Insertion Sort).",
-      "<strong>Writes:</strong> 1 Write = 1 main-array assignment a[k] (1 swap updates 2 main-array slots = 2 Writes; temp vars and loop indices are not counted)."
+      "<strong>Swaps / Shifts:</strong> Pairwise swaps (1 swap = +2 writes) or right shifts in Insertion Sort (+1 shift, +1 write per shift, +1 write when placing key).",
+      "<strong>Writes:</strong> Counts writes into the main array (and auxiliary/output buffers in real benchmark execution)."
     ],
     projectMeta: [
       "<strong>Project:</strong> P-SORTVIS — Sorting Algorithm Visualizer",
@@ -1092,7 +1092,7 @@ function ensureStopButton() {
     stopBtn.className = "btn-secondary-stop hidden";
     stopBtn.textContent = t.benchStopBtn;
     stopBtn.addEventListener("click", () => {
-      stopBenchmarkWorker(t.benchWorkerStopped);
+      stopBenchmarkWorker(t.benchWorkerStopped, true);
     });
     els.btnRunBench.parentElement.appendChild(stopBtn);
   }
@@ -1394,12 +1394,7 @@ function parseInputArray(rawText) {
   return { values: nums };
 }
 
-function validateAlgoInput(algoKey, arr) {
-  if (algoKey === "radix" && arr.some((x) => x < 0)) {
-    return appSettings.lang === "en"
-      ? "Radix Sort requires non-negative integers (≥ 0)."
-      : "Radix Sort áp dụng cho số nguyên không âm (≥ 0).";
-  }
+function validateAlgoInput() {
   return "";
 }
 
@@ -1548,12 +1543,12 @@ function generateBubbleSteps(inputArr) {
         steps.push(
           createStepSnapshot(a, stats, {
             badge: "ĐỔI CHỖ",
-            heading: `Đổi chỗ phần tử tại chỉ số ${j} và ${j + 1}`,
-            desc: `Ghi vào 2 vị trí của mảng chính (đổi chỗ +1, ghi dữ liệu +2), đặt changed = true.`,
+            heading: `Đổi chỗ phần tử tại chỉ số ${j} và ${j + 1} (+1 đổi chỗ, +2 ghi)`,
+            desc: `Ghi vào 2 vị trí a[${j}] và a[${j + 1}] trên mảng chính (+2 ghi dữ liệu), đặt changed = true.`,
             pointerIndex: j + 1,
             swapping: [j, j + 1],
             sorted: [...sorted],
-            vars: [`n = ${n}`, `i = ${i}`, `j = ${j}`, `bound = ${bound}`, `changed = true`],
+            vars: [`n = ${n}`, `i = ${i}`, `j = ${j}`, `bound = ${bound}`, `changed = true`, `write = ${stats.write}`],
             cppLine: 11,
             pyLine: 7
           })
@@ -1596,7 +1591,7 @@ function generateBubbleSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "HOÀN TẤT",
       heading: "Hoàn tất sắp xếp nổi bọt",
-      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu.`,
+      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu (${stats.swap} × 2 = ${stats.write}).`,
       sorted: finalSorted,
       vars: [`n = ${n}`, `compare = ${stats.compare}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
       cppLine: 17,
@@ -1680,12 +1675,12 @@ function generateSelectionSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "ĐỔI CHỖ",
-          heading: `Đổi chỗ phần tử tại chỉ số ${i} và chỉ số ${minIdx}`,
-          desc: `Đưa giá trị nhỏ nhất (${a[i]}) về vị trí chỉ số ${i} (đổi chỗ +1, ghi dữ liệu +2).`,
+          heading: `Đổi chỗ chỉ số ${i} và ${minIdx} (+1 đổi chỗ, +2 ghi)`,
+          desc: `Ghi vào 2 vị trí a[${i}] và a[${minIdx}] trên mảng chính (+2 ghi dữ liệu).`,
           pointerIndex: i,
           swapping: [i, minIdx],
           sorted: [...sorted],
-          vars: [`n = ${n}`, `i = ${i}`, `minIdx = ${minIdx}`, `a[${i}] = ${a[i]}`],
+          vars: [`n = ${n}`, `i = ${i}`, `minIdx = ${minIdx}`, `a[${i}] = ${a[i]}`, `write = ${stats.write}`],
           cppLine: 13,
           pyLine: 9
         })
@@ -1713,7 +1708,7 @@ function generateSelectionSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "HOÀN TẤT",
       heading: "Hoàn tất sắp xếp chọn",
-      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu.`,
+      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu (${stats.swap} × 2 = ${stats.write}).`,
       sorted: allSorted,
       vars: [`n = ${n}`, `compare = ${stats.compare}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
       cppLine: 16,
@@ -1735,7 +1730,7 @@ function generateInsertionSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "KHỞI TẠO",
       heading: `Khởi tạo mảng gồm ${n} phần tử`,
-      desc: `Mảng ban đầu: [${a.join(", ")}]. Coi [0] là đoạn đã sắp xếp và chèn lần lượt các phần tử sau vào vị trí đúng.`,
+      desc: `Mảng ban đầu: [${a.join(", ")}]. Coi [0] là đoạn đã sắp xếp; mỗi lần dịch sang phải = +1 dịch chuyển và +1 ghi, đặt key = +1 ghi.`,
       vars: [`n = ${n}`, `sortedPrefix = [0..0]`],
       sorted: [0],
       cppLine: 4,
@@ -1772,8 +1767,8 @@ function generateInsertionSteps(inputArr) {
           badge: "SO SÁNH",
           heading: `So sánh a[${j}] (${a[j]}) với khóa key (${key})`,
           desc: shouldShift
-            ? `Vì a[${j}] (${a[j]}) > key (${key}) nên dịch phần tử tại chỉ số ${j} sang chỉ số ${j + 1}.`
-            : `Vì a[${j}] (${a[j]}) <= key (${key}) nên dừng dịch và đặt key vào chỉ số ${j + 1}.`,
+            ? `Vì a[${j}] (${a[j]}) > key (${key}) nên dịch phần tử tại chỉ số ${j} sang chỉ số ${j + 1} (+1 dịch chuyển, +1 ghi).`
+            : `Vì a[${j}] (${a[j]}) <= key (${key}) nên dừng dịch và đặt key vào chỉ số ${j + 1} (+1 ghi).`,
           pointerIndex: j,
           comparing: [j],
           keyIndex: i,
@@ -1795,13 +1790,13 @@ function generateInsertionSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "DỊCH CHUYỂN",
-          heading: `Dịch phần tử ${a[shiftedIdx + 1]} từ chỉ số ${shiftedIdx} sang chỉ số ${shiftedIdx + 1}`,
-          desc: `Ghi 1 lần vào mảng chính a[${shiftedIdx + 1}] (dịch chuyển +1, ghi dữ liệu +1), cập nhật j = ${j}.`,
+          heading: `Dịch ${a[shiftedIdx + 1]} từ chỉ số ${shiftedIdx} sang ${shiftedIdx + 1} (+1 dịch, +1 ghi)`,
+          desc: `Ghi 1 lần vào mảng chính a[${shiftedIdx + 1}] (tổng dịch chuyển = ${stats.swap}, tổng ghi = ${stats.write}), cập nhật j = ${j}.`,
           pointerIndex: shiftedIdx + 1,
           swapping: [shiftedIdx, shiftedIdx + 1],
           keyIndex: i,
           sorted: prevSorted,
-          vars: [`i = ${i}`, `j = ${j}`, `key = ${key}`, `write = ${stats.write}`],
+          vars: [`i = ${i}`, `j = ${j}`, `key = ${key}`, `shift = ${stats.swap}`, `write = ${stats.write}`],
           cppLine: 9,
           pyLine: 6
         })
@@ -1816,8 +1811,8 @@ function generateInsertionSteps(inputArr) {
     steps.push(
       createStepSnapshot(a, stats, {
         badge: "CHÈN KEY",
-        heading: `Gán khóa key = ${key} vào chỉ số ${insertIndex} (a[${insertIndex}] = ${key})`,
-        desc: `Ghi 1 lần vào mảng chính tại chỉ số ${insertIndex}; đoạn [0..${i}] đã có thứ tự.`,
+        heading: `Gán key = ${key} vào chỉ số ${insertIndex} (+1 ghi)`,
+        desc: `Ghi 1 lần vào mảng chính tại a[${insertIndex}] (tổng ghi = ${stats.write}); đoạn [0..${i}] đã có thứ tự.`,
         pointerIndex: insertIndex,
         keyIndex: null,
         sorted: doneSorted,
@@ -1833,7 +1828,7 @@ function generateInsertionSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "HOÀN TẤT",
       heading: "Hoàn tất sắp xếp chèn",
-      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần dịch chuyển và ${stats.write} lần ghi dữ liệu.`,
+      desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.compare} phép so sánh, ${stats.swap} lần dịch chuyển (+${stats.swap} ghi dịch) và ${n - 1} lần đặt key (+${n - 1} ghi key) = ${stats.write} lần ghi dữ liệu.`,
       keyIndex: null,
       sorted: allSorted,
       vars: [`n = ${n}`, `compare = ${stats.compare}`, `shift = ${stats.swap}`, `write = ${stats.write}`],
@@ -1920,13 +1915,13 @@ function generateQuickSteps(inputArr) {
           steps.push(
             createStepSnapshot(a, stats, {
               badge: "ĐỔI CHỖ",
-              heading: `Hoán vị phần tử tại chỉ số ${i} và chỉ số ${j}`,
-              desc: `Ghi vào 2 vị trí của mảng chính (đổi chỗ +1, ghi dữ liệu +2) để gom vùng <= chốt.`,
+              heading: `Hoán vị chỉ số ${i} và ${j} (+1 đổi chỗ, +2 ghi)`,
+              desc: `Ghi vào 2 vị trí a[${i}] và a[${j}] trên mảng chính (+2 ghi dữ liệu).`,
               pointerIndex: i,
               swapping: [i, j],
               pivotIndex: pivotIdx,
               sorted: [...sorted],
-              vars: [`i = ${i}`, `j = ${j}`, `pivot = ${pivot}`],
+              vars: [`i = ${i}`, `j = ${j}`, `pivot = ${pivot}`, `write = ${stats.write}`],
               cppLine: 10,
               pyLine: 6
             })
@@ -1946,13 +1941,13 @@ function generateQuickSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "ĐẶT CHỐT",
-          heading: `Đổi chỗ chỉ số ${pi} và chỉ số ${pivotIdx} để đưa chốt (${pivot}) về chỉ số pi = ${pi}`,
-          desc: `Ghi vào 2 vị trí của mảng chính để đặt chốt vào ranh giới hai vùng trái/phải.`,
+          heading: `Đổi chỗ chỉ số ${pi} và ${pivotIdx} (+1 đổi chỗ, +2 ghi) để đưa chốt về pi = ${pi}`,
+          desc: `Ghi vào 2 vị trí a[${pi}] và a[${pivotIdx}] trên mảng chính (+2 ghi dữ liệu).`,
           pointerIndex: pi,
           swapping: [pi, pivotIdx],
           pivotIndex: pi,
           sorted: [...sorted],
-          vars: [`pi = ${pi}`, `pivot = ${pivot}`],
+          vars: [`pi = ${pi}`, `pivot = ${pivot}`, `write = ${stats.write}`],
           cppLine: 13,
           pyLine: 7
         })
@@ -2018,7 +2013,7 @@ function generateMergeSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "KHỞI TẠO",
       heading: `Khởi tạo mảng gồm ${n} phần tử`,
-      desc: `Mảng ban đầu: [${a.join(", ")}]. Chia đôi liên tục rồi trộn hai nửa đã sắp xếp trở lại mảng chính.`,
+      desc: `Mảng ban đầu: [${a.join(", ")}]. Chia đôi liên tục rồi trộn hai nửa đã sắp xếp trở lại mảng chính (+1 ghi mỗi lần ghi vào a[k]).`,
       vars: [`n = ${n}`, `left = 0`, `right = ${n - 1}`],
       sorted: [],
       cppLine: 15,
@@ -2058,8 +2053,8 @@ function generateMergeSteps(inputArr) {
           badge: "SO SÁNH",
           heading: `So sánh phần tử tạm L[${i}] (${leftPart[i]}) và R[${j}] (${rightPart[j]})`,
           desc: takeLeft
-            ? `L[${i}] <= R[${j}] nên chọn giá trị ${leftPart[i]} để ghi vào chỉ số k = ${k} của mảng chính.`
-            : `L[${i}] > R[${j}] nên chọn giá trị ${rightPart[j]} để ghi vào chỉ số k = ${k} của mảng chính.`,
+            ? `L[${i}] <= R[${j}] nên chọn giá trị ${leftPart[i]} để ghi vào chỉ số k = ${k} của mảng chính (+1 ghi).`
+            : `L[${i}] > R[${j}] nên chọn giá trị ${rightPart[j]} để ghi vào chỉ số k = ${k} của mảng chính (+1 ghi).`,
           pointerIndex: k,
           comparing: [Math.min(n - 1, left + i), Math.min(n - 1, mid + 1 + j)],
           vars: [`i = ${i}`, `j = ${j}`, `k = ${k}`],
@@ -2075,8 +2070,8 @@ function generateMergeSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "GHI MẢNG",
-          heading: `Ghi giá trị ${chosen} vào chỉ số k = ${k} (a[${k}] = ${chosen})`,
-          desc: `Tăng chỉ số ghi k lên ${k + 1} (ghi dữ liệu +1).`,
+          heading: `Ghi ${chosen} vào a[${k}] (+1 ghi)`,
+          desc: `Tăng chỉ số ghi k lên ${k + 1} (tổng ghi dữ liệu = ${stats.write}).`,
           pointerIndex: k,
           swapping: [k],
           vars: [`i = ${i}`, `j = ${j}`, `k = ${k + 1}`, `write = ${stats.write}`],
@@ -2094,8 +2089,8 @@ function generateMergeSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "GHI DƯ L",
-          heading: `Ghi phần dư của L (giá trị ${chosen}) vào chỉ số k = ${k}`,
-          desc: `Nửa phải R đã hết nên ghi tiếp phần còn lại của L vào a[${k}].`,
+          heading: `Ghi phần dư L (${chosen}) vào a[${k}] (+1 ghi)`,
+          desc: `Nửa phải R đã hết nên ghi tiếp phần còn lại của L vào a[${k}] (tổng ghi = ${stats.write}).`,
           pointerIndex: k,
           swapping: [k],
           vars: [`i = ${i}`, `k = ${k + 1}`, `write = ${stats.write}`],
@@ -2113,8 +2108,8 @@ function generateMergeSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "GHI DƯ R",
-          heading: `Ghi phần dư của R (giá trị ${chosen}) vào chỉ số k = ${k}`,
-          desc: `Nửa trái L đã hết nên ghi tiếp phần còn lại của R vào a[${k}].`,
+          heading: `Ghi phần dư R (${chosen}) vào a[${k}] (+1 ghi)`,
+          desc: `Nửa trái L đã hết nên ghi tiếp phần còn lại của R vào a[${k}] (tổng ghi = ${stats.write}).`,
           pointerIndex: k,
           swapping: [k],
           vars: [`j = ${j}`, `k = ${k + 1}`, `write = ${stats.write}`],
@@ -2167,7 +2162,7 @@ function generateMergeSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "HOÀN TẤT",
       heading: "Hoàn tất Merge Sort",
-      desc: `Mảng kết quả: [${a.join(", ")}] sau ${mergeCount} lần trộn, ${stats.compare} phép so sánh và ${stats.write} lần ghi dữ liệu.`,
+      desc: `Mảng kết quả: [${a.join(", ")}] sau ${mergeCount} lần trộn, ${stats.compare} phép so sánh và ${stats.write} lần ghi dữ liệu vào mảng chính.`,
       sorted: allSorted,
       vars: [`n = ${n}`, `compare = ${stats.compare}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
       cppLine: 22,
@@ -2256,12 +2251,12 @@ function generateHeapSteps(inputArr) {
       steps.push(
         createStepSnapshot(a, stats, {
           badge: "SIFT DOWN",
-          heading: `Đổi chỗ chỉ số ${curr} và chỉ số ${largest} để giữ tính chất Max-Heap`,
-          desc: `Ghi vào 2 vị trí của mảng chính (đổi chỗ +1, ghi dữ liệu +2) và tiếp tục hạ vun từ chỉ số ${largest}.`,
+          heading: `Đổi chỗ chỉ số ${curr} và ${largest} (+1 đổi chỗ, +2 ghi)`,
+          desc: `Ghi vào 2 vị trí a[${curr}] và a[${largest}] trên mảng chính (+2 ghi dữ liệu) rồi tiếp tục hạ vun từ ${largest}.`,
           pointerIndex: largest,
           swapping: [curr, largest],
           sorted: [...sorted],
-          vars: [`siftCalls = ${totalSiftCalls}`, `heapSize = ${heapSize}`, `curr = ${curr}`, `largest = ${largest}`, `swap = ${stats.swap}`],
+          vars: [`siftCalls = ${totalSiftCalls}`, `heapSize = ${heapSize}`, `curr = ${curr}`, `largest = ${largest}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
           cppLine: 10,
           pyLine: 6
         })
@@ -2286,12 +2281,12 @@ function generateHeapSteps(inputArr) {
     steps.push(
       createStepSnapshot(a, stats, {
         badge: `PHA 2 · RÚT MAX ${extractIdx}`,
-        heading: `Rút gốc lớn nhất tại chỉ số 0 đổi chỗ với cuối đống tại chỉ số ${end}`,
-        desc: `Đưa giá trị lớn nhất hiện tại (${a[end]}) về cuối đoạn chưa cố định tại chỉ số ${end} (đổi chỗ +1, ghi dữ liệu +2).`,
+        heading: `Đổi chỗ gốc 0 với cuối đống ${end} (+1 đổi chỗ, +2 ghi)`,
+        desc: `Đưa giá trị lớn nhất hiện tại (${a[end]}) về cuối đoạn tại chỉ số ${end} (+2 ghi dữ liệu).`,
         pointerIndex: end,
         swapping: [0, end],
         sorted: [...sorted],
-        vars: [`extract = ${extractIdx}`, `end = ${end}`, `siftCalls = ${totalSiftCalls}`, `swap = ${stats.swap}`],
+        vars: [`extract = ${extractIdx}`, `end = ${end}`, `siftCalls = ${totalSiftCalls}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
         cppLine: 18,
         pyLine: 13
       })
@@ -2318,7 +2313,7 @@ function generateHeapSteps(inputArr) {
     createStepSnapshot(a, stats, {
       badge: "HOÀN TẤT",
       heading: "Hoàn tất Heap Sort",
-      desc: `Mảng kết quả: [${a.join(", ")}] sau ${totalSiftCalls} lần gọi siftDown (Pha 1 + Pha 2), ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu.`,
+      desc: `Mảng kết quả: [${a.join(", ")}] sau ${totalSiftCalls} lần gọi siftDown (Pha 1 + Pha 2), ${stats.compare} phép so sánh, ${stats.swap} lần đổi chỗ và ${stats.write} lần ghi dữ liệu (${stats.swap} × 2 = ${stats.write}).`,
       sorted: allSorted,
       vars: [`n = ${n}`, `siftCalls = ${totalSiftCalls}`, `compare = ${stats.compare}`, `swap = ${stats.swap}`, `write = ${stats.write}`],
       cppLine: 21,
@@ -2335,6 +2330,68 @@ function generateRadixSteps(inputArr) {
   const n = a.length;
   const steps = [];
   const stats = { compare: 0, swap: 0, write: 0, passLabel: "1" };
+
+  const hasNeg = a.some((x) => x < 0);
+  if (hasNeg) {
+    const negs = a.filter((x) => x < 0).map((x) => Math.abs(x));
+    const poss = a.filter((x) => x >= 0);
+
+    steps.push(
+      createStepSnapshot(a, stats, {
+        badge: "TÁCH DẤU ÂM/DƯƠNG",
+        heading: `Phát hiện số âm: tách ${negs.length} số âm (đảo dấu thành trị tuyệt đối) và ${poss.length} số không âm`,
+        desc: `Mảng ban đầu: [${a.join(", ")}]. Sắp xếp theo chữ số từng nhóm rồi đặt nhóm âm (đảo lại thứ tự) trước nhóm không âm.`,
+        vars: [`n = ${n}`, `negCount = ${negs.length}`, `posCount = ${poss.length}`],
+        sorted: [],
+        cppLine: 18,
+        pyLine: 16
+      })
+    );
+
+    function radixSortNonNegLocal(arr) {
+      if (arr.length <= 1) return [...arr];
+      const work = [...arr];
+      const m = work.length;
+      const mx = Math.max(...work);
+      for (let exp = 1; Math.floor(mx / exp) > 0; exp *= 10) {
+        const cnt = new Array(10).fill(0);
+        for (let i = 0; i < m; i++) cnt[Math.floor(work[i] / exp) % 10] += 1;
+        for (let d = 1; d < 10; d++) cnt[d] += cnt[d - 1];
+        const out = new Array(m).fill(0);
+        for (let i = m - 1; i >= 0; i--) {
+          const dig = Math.floor(work[i] / exp) % 10;
+          cnt[dig] -= 1;
+          out[cnt[dig]] = work[i];
+        }
+        for (let i = 0; i < m; i++) work[i] = out[i];
+      }
+      return work;
+    }
+
+    const sortedNegAsc = radixSortNonNegLocal(negs).reverse().map((v) => -v);
+    const sortedPosAsc = radixSortNonNegLocal(poss);
+    const merged = [...sortedNegAsc, ...sortedPosAsc];
+
+    for (let i = 0; i < n; i++) {
+      a[i] = merged[i];
+      stats.write += 1;
+    }
+
+    steps.push(
+      createStepSnapshot(a, stats, {
+        badge: "HOÀN TẤT",
+        heading: "Hoàn tất Radix Sort (hỗ trợ số âm)",
+        desc: `Mảng kết quả: [${a.join(", ")}] sau ${stats.write} lần ghi vào mảng chính (nhóm âm xếp ngược trị tuyệt đối trước nhóm ≥ 0).`,
+        sorted: Array.from({ length: n }, (_, idx) => idx),
+        vars: [`n = ${n}`, `compare = —`, `swap = 0`, `write = ${stats.write}`],
+        cppLine: 20,
+        pyLine: 20
+      })
+    );
+
+    return steps;
+  }
+
   const maxVal = Math.max(...a);
 
   steps.push(
@@ -2356,7 +2413,7 @@ function generateRadixSteps(inputArr) {
       createStepSnapshot(a, stats, {
         badge: `BẬC ${exp}`,
         heading: `Bắt đầu lượt sắp xếp theo hàng chữ số exp = ${exp}`,
-        desc: `Lấy chữ số (x / ${exp}) % 10, đếm cộng dồn và ghi ngược ổn định vào mảng chính.`,
+        desc: `Lấy chữ số (x / ${exp}) % 10, đếm cộng dồn và ghi ngược ổn định vào mảng chính (+${n} ghi ở cuối lượt).`,
         vars: [`exp = ${exp}`, `maxVal = ${maxVal}`],
         sorted: [],
         cppLine: 7,
@@ -2403,7 +2460,7 @@ function generateRadixSteps(inputArr) {
     steps.push(
       createStepSnapshot(a, stats, {
         badge: "GHI MẢNG",
-        heading: `Ghi mảng đã xếp theo bậc exp = ${exp}`,
+        heading: `Ghi mảng đã xếp theo bậc exp = ${exp} (+${n} ghi)`,
         desc: `Mảng hiện tại: [${a.join(", ")}] (đã ghi ${n} phần tử vào mảng chính ở lượt này; tổng ghi dữ liệu = ${stats.write}).`,
         swapping: [],
         sorted: isLastPass ? Array.from({ length: n }, (_, idx) => idx) : [],
@@ -2559,6 +2616,7 @@ function initCodeViewer() {
 }
 
 function renderCode(step) {
+  if (!step) return;
   const algoSnippets = CODE_SNIPPETS[state.algo] || CODE_SNIPPETS.bubble;
   const lines = algoSnippets[state.lang] || algoSnippets.cpp;
   const activeLine = state.lang === "cpp" ? step.cppLine : step.pyLine;
@@ -2647,9 +2705,11 @@ function renderBarsAndPointers(step) {
 }
 
 function updateKpiCard(boxEl, valEl, nextVal, prevVal) {
+  if (!valEl) return;
   const nextStr = String(nextVal);
   const prevStr = String(prevVal);
   valEl.textContent = nextStr;
+  if (!boxEl) return;
   if (nextStr !== prevStr) {
     boxEl.classList.remove("kpi-changed");
     void boxEl.offsetWidth;
@@ -2671,10 +2731,10 @@ function renderAll() {
   els.stepScrubber.value = String(state.stepIndex);
 
   const compareDisplay = state.algo === "radix" ? "—" : step.compare;
-  updateKpiCard(els.kpiCompare.parentElement, els.kpiCompare, compareDisplay, state.lastStats.compare);
-  updateKpiCard(els.kpiSwap.parentElement, els.kpiSwap, step.swap, state.lastStats.swap);
-  updateKpiCard(els.kpiWrite.parentElement, els.kpiWrite, step.write, state.lastStats.write);
-  els.kpiPass.textContent = String(step.passLabel ?? "0");
+  updateKpiCard(els.kpiCompare?.parentElement, els.kpiCompare, compareDisplay, state.lastStats.compare);
+  updateKpiCard(els.kpiSwap?.parentElement, els.kpiSwap, step.swap, state.lastStats.swap);
+  updateKpiCard(els.kpiWrite?.parentElement, els.kpiWrite, step.write, state.lastStats.write);
+  if (els.kpiPass) els.kpiPass.textContent = String(step.passLabel ?? "0");
   state.lastStats = { compare: compareDisplay, swap: step.swap, write: step.write };
 
   renderBarsAndPointers(step);
@@ -2798,12 +2858,20 @@ function setBenchStatusText(msg) {
   }
 }
 
-function stopBenchmarkWorker(statusMsg = "") {
+function stopBenchmarkWorker(statusMsg = "", clearSnapshot = false) {
   const t = UI_TEXT[appSettings.lang] || UI_TEXT.vi;
+  benchRunCounter += 1;
   benchRunning = false;
   if (benchWorker) {
     benchWorker.terminate();
     benchWorker = null;
+  }
+  if (clearSnapshot) {
+    benchRowsSnapshot = [];
+    benchResultsStale = false;
+    if (els.benchResults) {
+      els.benchResults.innerHTML = "";
+    }
   }
   if (els.btnRunBench) {
     els.btnRunBench.disabled = false;
@@ -2816,28 +2884,19 @@ function stopBenchmarkWorker(statusMsg = "") {
   setBenchStatusText(statusMsg);
 }
 
-function resetBenchmarkViewOnParamChange() {
+function handleBenchmarkParamChange() {
   const t = UI_TEXT[appSettings.lang] || UI_TEXT.vi;
-  stopBenchmarkWorker("");
-  if (els.btnRunBench) {
-    els.btnRunBench.disabled = false;
-    els.btnRunBench.textContent = t.benchRunBtn;
-  }
+  const wasRunning = benchRunning;
+  stopBenchmarkWorker("", true);
   ensureBenchmarkScopeNote();
 
   const n = Number(els.benchSize?.value || 0);
   const distLabel = getSelectedDistLabel();
-  if (benchRowsSnapshot.length > 0) {
-    benchResultsStale = true;
-    renderBenchmarkRows(benchRowsSnapshot, "");
-    if (n > 0) {
-      setBenchStatusText(t.benchParamChangedStale(n, distLabel));
-    }
-  } else {
-    benchResultsStale = false;
-    if (n > 0) {
-      setBenchStatusText(t.benchParamChangedEmpty(n, distLabel));
-    }
+  if (n > 0) {
+    const prefix = wasRunning
+      ? (appSettings.lang === "en" ? "Cancelled previous run. " : "Đã hủy lượt chạy trước. ")
+      : "";
+    setBenchStatusText(prefix + t.benchParamChangedEmpty(n, distLabel));
   }
 }
 
@@ -2848,7 +2907,7 @@ function switchMode(modeKey) {
   state.mode = modeKey;
   const isViz = modeKey === "visualize";
   if (isViz) {
-    stopBenchmarkWorker("");
+    stopBenchmarkWorker("", false);
     renderAll();
   } else {
     applyBenchmarkStaticTexts();
@@ -2971,6 +3030,16 @@ function renderBenchmarkRows(rows, runningName) {
 
 function createBenchmarkWorker() {
   const workerCode = `
+    function shuffleInPlace(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
     function generateArr(n, dist) {
       const arr = new Array(n);
       if (dist === "asc") {
@@ -2982,14 +3051,14 @@ function createBenchmarkWorker() {
         for (let i = 0; i < n; i++) {
           arr[i] = pool[Math.floor(Math.random() * pool.length)];
         }
+      } else if (dist === "neg") {
+        for (let i = 0; i < n; i++) {
+          arr[i] = -(i + 1);
+        }
+        shuffleInPlace(arr);
       } else {
         for (let i = 0; i < n; i++) arr[i] = i + 1;
-        for (let i = n - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = arr[i];
-          arr[i] = arr[j];
-          arr[j] = tmp;
-        }
+        shuffleInPlace(arr);
       }
       return arr;
     }
@@ -3165,33 +3234,78 @@ function createBenchmarkWorker() {
       return { ms: performance.now() - t0, metrics: { compares, swaps, writes, compareKind: "compare" } };
     }
 
+    function radixSortNonNegArray(arr, writeCounter) {
+      const m = arr.length;
+      if (m <= 1) return arr.slice();
+      const work = arr.slice();
+      let maxVal = work[0];
+      for (let i = 1; i < m; i++) {
+        if (work[i] > maxVal) maxVal = work[i];
+      }
+      const out = new Array(m);
+      for (let exp = 1; Math.floor(maxVal / exp) > 0; exp *= 10) {
+        const cnt = new Array(10).fill(0);
+        for (let i = 0; i < m; i++) {
+          cnt[Math.floor(work[i] / exp) % 10]++;
+        }
+        for (let d = 1; d < 10; d++) cnt[d] += cnt[d - 1];
+        for (let i = m - 1; i >= 0; i--) {
+          const dig = Math.floor(work[i] / exp) % 10;
+          cnt[dig]--;
+          out[cnt[dig]] = work[i];
+          writeCounter.writes++;
+        }
+        for (let i = 0; i < m; i++) {
+          work[i] = out[i];
+          writeCounter.writes++;
+        }
+      }
+      return work;
+    }
+
     function runRadix(src) {
       const a = src.slice(), n = a.length;
-      let writes = 0;
+      const writeCounter = { writes: 0 };
       const t0 = performance.now();
+
       if (n > 1) {
-        let maxVal = a[0];
-        for (let i = 1; i < n; i++) if (a[i] > maxVal) maxVal = a[i];
-        const out = new Array(n);
-        for (let exp = 1; Math.floor(maxVal / exp) > 0; exp *= 10) {
-          const cnt = new Array(10).fill(0);
+        let hasNeg = false;
+        for (let i = 0; i < n; i++) {
+          if (a[i] < 0) { hasNeg = true; break; }
+        }
+
+        if (!hasNeg) {
+          const sorted = radixSortNonNegArray(a, writeCounter);
           for (let i = 0; i < n; i++) {
-            cnt[Math.floor(a[i] / exp) % 10]++;
+            a[i] = sorted[i];
+            writeCounter.writes++;
           }
-          for (let d = 1; d < 10; d++) cnt[d] += cnt[d - 1];
-          for (let i = n - 1; i >= 0; i--) {
-            const dig = Math.floor(a[i] / exp) % 10;
-            cnt[dig]--;
-            out[cnt[dig]] = a[i];
-            writes++;
-          }
+        } else {
+          const negAbs = [];
+          const nonNeg = [];
           for (let i = 0; i < n; i++) {
-            a[i] = out[i];
-            writes++;
+            if (a[i] < 0) negAbs.push(-a[i]);
+            else nonNeg.push(a[i]);
+          }
+          const sortedNegAbs = radixSortNonNegArray(negAbs, writeCounter);
+          const sortedNonNeg = radixSortNonNegArray(nonNeg, writeCounter);
+
+          let idx = 0;
+          for (let i = sortedNegAbs.length - 1; i >= 0; i--) {
+            a[idx++] = -sortedNegAbs[i];
+            writeCounter.writes++;
+          }
+          for (let i = 0; i < sortedNonNeg.length; i++) {
+            a[idx++] = sortedNonNeg[i];
+            writeCounter.writes++;
           }
         }
       }
-      return { ms: performance.now() - t0, metrics: { compares: null, swaps: 0, writes, compareKind: "none" } };
+
+      return {
+        ms: performance.now() - t0,
+        metrics: { compares: null, swaps: 0, writes: writeCounter.writes, compareKind: "none" }
+      };
     }
 
     const RUNNERS = {
@@ -3205,15 +3319,21 @@ function createBenchmarkWorker() {
     };
 
     self.onmessage = function(e) {
-      const { n, dist, algos } = e.data;
+      const { runId, n, dist, algos } = e.data;
       const baseArr = generateArr(n, dist);
       for (const item of algos) {
         const fn = RUNNERS[item.type];
         if (!fn) continue;
-        const res = fn(baseArr);
-        self.postMessage({ type: "algo_done", name: item.name, ms: res.ms, metrics: res.metrics });
+        const res = fn(baseArr.slice());
+        self.postMessage({
+          type: "algo_done",
+          runId,
+          name: item.name,
+          ms: res.ms,
+          metrics: res.metrics
+        });
       }
-      self.postMessage({ type: "all_done" });
+      self.postMessage({ type: "all_done", runId });
     };
   `;
 
@@ -3226,17 +3346,18 @@ function createBenchmarkWorker() {
 
 function runBenchmarkSuite() {
   const t = UI_TEXT[appSettings.lang] || UI_TEXT.vi;
-  const n = Number(els.benchSize.value);
-  const dist = els.benchDist.value;
+  const n = Math.max(1, Number(els.benchSize?.value) || 100);
+  const dist = els.benchDist?.value || "random";
 
-  stopBenchmarkWorker("");
+  stopBenchmarkWorker("", true);
   benchResultsStale = false;
   benchRunning = true;
-  benchRunCounter += 1;
   const currentRunId = benchRunCounter;
 
-  els.btnRunBench.disabled = true;
-  els.btnRunBench.textContent = t.benchRunningChip;
+  if (els.btnRunBench) {
+    els.btnRunBench.disabled = true;
+    els.btnRunBench.textContent = t.benchRunningChip;
+  }
   const stopBtn = ensureStopButton();
   if (stopBtn) stopBtn.classList.remove("hidden");
 
@@ -3273,8 +3394,10 @@ function runBenchmarkSuite() {
   benchWorker = worker;
 
   worker.onmessage = (ev) => {
-    if (!benchRunning || currentRunId !== benchRunCounter || benchWorker !== worker) return;
     const data = ev.data;
+    if (!benchRunning || data.runId !== currentRunId || currentRunId !== benchRunCounter || benchWorker !== worker) {
+      return;
+    }
     if (data.type === "algo_done") {
       const target = rows.find((x) => x.name === data.name);
       if (target) {
@@ -3289,12 +3412,13 @@ function runBenchmarkSuite() {
       }
       renderBenchmarkRows(rows, nextName);
     } else if (data.type === "all_done") {
-      stopBenchmarkWorker(t.benchWorkerDone(n));
+      stopBenchmarkWorker(t.benchWorkerDone(n), false);
       renderBenchmarkRows(rows, "");
     }
   };
 
   worker.postMessage({
+    runId: currentRunId,
     n,
     dist,
     algos: activeSpecs.map((s) => ({ type: s.type, name: s.name }))
@@ -3306,10 +3430,10 @@ function bindEvents() {
   els.modeBench.addEventListener("click", () => switchMode("benchmark"));
 
   if (els.benchSize) {
-    els.benchSize.addEventListener("change", resetBenchmarkViewOnParamChange);
+    els.benchSize.addEventListener("change", handleBenchmarkParamChange);
   }
   if (els.benchDist) {
-    els.benchDist.addEventListener("change", resetBenchmarkViewOnParamChange);
+    els.benchDist.addEventListener("change", handleBenchmarkParamChange);
   }
 
   if (els.btnOpenSettings) els.btnOpenSettings.addEventListener("click", openSettingsModal);
